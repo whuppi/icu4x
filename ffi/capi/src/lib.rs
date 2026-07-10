@@ -107,6 +107,8 @@ pub mod unstable {
     #[cfg(feature = "experimental")]
     pub mod currency_formatter;
     #[cfg(feature = "experimental")]
+    pub mod idna_processor;
+    #[cfg(feature = "experimental")]
     pub mod percent_formatter;
     #[cfg(feature = "experimental")]
     pub mod relative_time_formatter;

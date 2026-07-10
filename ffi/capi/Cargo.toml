@@ -82,8 +82,8 @@ collator = ["dep:icu_collator"]
 # collections = ["dep:icu_collections"] # Not useful on its own: use properties
 datetime = ["calendar", "dep:icu_datetime"]
 decimal = ["dep:icu_decimal", "dep:fixed_decimal", "dep:zerovec"]
-# ── icu_kit patch ── extra deps for the icu_kit facades (tinystr: currency codes)
-experimental = ["dep:icu_experimental", "dep:tinystr"]
+# ── icu_kit patch ── extra deps for the icu_kit facades (tinystr: currency codes; idna: the IdnaProcessor facade)
+experimental = ["dep:icu_experimental", "dep:tinystr", "dep:idna"]
 # ── end icu_kit patch ──
 list = ["dep:icu_list", "dep:potential_utf"]
 locale = ["dep:icu_locale"]
@@ -144,6 +144,12 @@ icu_properties = { workspace = true, features = ["alloc", "unicode_bidi"], optio
 icu_segmenter = { workspace = true, features = ["auto"], optional = true }
 icu_time = { workspace = true, features = ["alloc", "ixdtf"], optional = true }
 icu_experimental = { workspace = true, optional = true }
+# ── icu_kit patch ── idna 1.x — UTS #46 + Punycode (RFC 3492). Pulled in via
+# the `experimental` feature for the IdnaProcessor facade. Not part of
+# upstream icu_capi. Will be removed if/when ICU4X grows its own idna
+# support beyond the Uts46Mapper building block.
+idna = { version = "1.0", default-features = false, features = ["alloc", "compiled_data"], optional = true }
+# ── end icu_kit patch ──
 
 # Optional ICU4X features (not components)
 icu_provider_adapters = { workspace = true, features = ["serde"] } # should be optional
