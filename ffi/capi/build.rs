@@ -35,4 +35,14 @@ fn add_bindings_to_cargo_metadata() {
 
 fn main() {
     add_bindings_to_cargo_metadata();
+
+    // ── icu_kit patch ── Android 16 KB page-size alignment (Google Play
+    // API 35+). Cargo doesn't inherit the NDK's 16 KB default — emit
+    // explicitly, or Play rejects APKs carrying this cdylib.
+    let target = env::var("TARGET").unwrap_or_default();
+    if target.contains("android") {
+        println!("cargo:rustc-link-arg=-Wl,-z,max-page-size=16384");
+        println!("cargo:rustc-link-arg=-Wl,-z,common-page-size=16384");
+    }
+    // ── end icu_kit patch ──
 }
