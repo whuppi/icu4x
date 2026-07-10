@@ -103,6 +103,16 @@ pub mod unstable {
     pub mod datetime;
     #[cfg(feature = "datetime")]
     pub mod datetime_options;
+    // ── icu_kit patch ── experimental facades not exposed by upstream capi
+    #[cfg(feature = "experimental")]
+    pub mod currency_formatter;
+    #[cfg(feature = "experimental")]
+    pub mod percent_formatter;
+    #[cfg(feature = "experimental")]
+    pub mod relative_time_formatter;
+    #[cfg(feature = "experimental")]
+    pub mod units_formatter;
+    // ── end icu_kit patch ──
     #[cfg(feature = "decimal")]
     pub mod decimal;
     #[cfg(feature = "experimental")]

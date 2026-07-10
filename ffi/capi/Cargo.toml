@@ -82,7 +82,9 @@ collator = ["dep:icu_collator"]
 # collections = ["dep:icu_collections"] # Not useful on its own: use properties
 datetime = ["calendar", "dep:icu_datetime"]
 decimal = ["dep:icu_decimal", "dep:fixed_decimal", "dep:zerovec"]
-experimental = ["dep:icu_experimental"]
+# ── icu_kit patch ── extra deps for the icu_kit facades (tinystr: currency codes)
+experimental = ["dep:icu_experimental", "dep:tinystr"]
+# ── end icu_kit patch ──
 list = ["dep:icu_list", "dep:potential_utf"]
 locale = ["dep:icu_locale"]
 normalizer = ["dep:icu_normalizer", "icu_normalizer?/utf8_iter", "icu_normalizer?/utf16_iter"]
