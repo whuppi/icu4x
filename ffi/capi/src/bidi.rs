@@ -253,6 +253,39 @@ pub mod ffi {
             self.0.direction().into()
         }
 
+        // ── icu_kit patch ── paragraph + reordered levels for UCD BidiCharacterTest
+        /// The resolved paragraph embedding level (UAX #9 BD4).
+        ///
+        /// Returns 0 for an LTR-base paragraph, 1 for RTL-base. This is
+        /// the value matched against UCD BidiCharacterTest.txt column 2.
+        #[diplomat::rust_link(unicode_bidi::ParagraphInfo::level, StructField)]
+        #[diplomat::attr(auto, getter)]
+        pub fn level(&self) -> u8 {
+            self.0.para.level.number()
+        }
+
+        /// Per-character reordered level at byte position `pos`,
+        /// computed across the full paragraph (UAX #9 rules through L2
+        /// inclusive). Differs from `level_at` — that returns the
+        /// level computed during BD2-X10 (before L2). This is the
+        /// quantity matched against UCD BidiCharacterTest.txt column 3.
+        ///
+        /// Returns 0 on out-of-range positions (matching `level_at`).
+        #[diplomat::rust_link(
+            unicode_bidi::BidiInfo::reordered_levels_per_char,
+            FnInStruct
+        )]
+        pub fn reordered_level_at(&self, pos: usize) -> u8 {
+            let para = self.0.para;
+            let levels = self
+                .0
+                .info
+                .reordered_levels_per_char(para, para.range.clone());
+            let local = pos.saturating_sub(para.range.start);
+            levels.get(local).map(|l| l.number()).unwrap_or(0)
+        }
+        // ── end icu_kit patch ──
+
         /// The number of bytes in this paragraph
         #[diplomat::rust_link(unicode_bidi::ParagraphInfo::len, FnInStruct)]
         #[diplomat::attr(auto, getter)]
