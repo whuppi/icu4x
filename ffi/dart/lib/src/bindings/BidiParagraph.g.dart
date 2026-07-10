@@ -44,6 +44,31 @@ final class BidiParagraph implements ffi.Finalizable {
     return BidiDirection.values[result];
   }
 
+  /// The resolved paragraph embedding level (UAX #9 BD4).
+  ///
+  /// Returns 0 for an LTR-base paragraph, 1 for RTL-base. This is
+  /// the value matched against UCD BidiCharacterTest.txt column 2.
+  ///
+  /// See the [Rust documentation for `level`](https://docs.rs/unicode_bidi/0.3.11/unicode_bidi/struct.ParagraphInfo.html#structfield.level) for more information.
+  int get level {
+    final result = _icu4x_BidiParagraph_level_mv1(_ffi);
+    return result;
+  }
+
+  /// Per-character reordered level at byte position `pos`,
+  /// computed across the full paragraph (UAX #9 rules through L2
+  /// inclusive). Differs from `level_at` — that returns the
+  /// level computed during BD2-X10 (before L2). This is the
+  /// quantity matched against UCD BidiCharacterTest.txt column 3.
+  ///
+  /// Returns 0 on out-of-range positions (matching `level_at`).
+  ///
+  /// See the [Rust documentation for `reordered_levels_per_char`](https://docs.rs/unicode_bidi/0.3.11/unicode_bidi/struct.BidiInfo.html#method.reordered_levels_per_char) for more information.
+  int reorderedLevelAt(int pos) {
+    final result = _icu4x_BidiParagraph_reordered_level_at_mv1(_ffi, pos);
+    return result;
+  }
+
   /// The number of bytes in this paragraph
   ///
   /// See the [Rust documentation for `len`](https://docs.rs/unicode_bidi/0.3.11/unicode_bidi/struct.ParagraphInfo.html#method.len) for more information.
@@ -105,6 +130,16 @@ external bool _icu4x_BidiParagraph_set_paragraph_in_text_mv1(ffi.Pointer<ffi.Opa
 @ffi.Native<ffi.Int32 Function(ffi.Pointer<ffi.Opaque>)>(isLeaf: true, symbol: 'icu4x_BidiParagraph_direction_mv1')
 // ignore: non_constant_identifier_names
 external int _icu4x_BidiParagraph_direction_mv1(ffi.Pointer<ffi.Opaque> self);
+
+@_DiplomatFfiUse('icu4x_BidiParagraph_level_mv1')
+@ffi.Native<ffi.Uint8 Function(ffi.Pointer<ffi.Opaque>)>(isLeaf: true, symbol: 'icu4x_BidiParagraph_level_mv1')
+// ignore: non_constant_identifier_names
+external int _icu4x_BidiParagraph_level_mv1(ffi.Pointer<ffi.Opaque> self);
+
+@_DiplomatFfiUse('icu4x_BidiParagraph_reordered_level_at_mv1')
+@ffi.Native<ffi.Uint8 Function(ffi.Pointer<ffi.Opaque>, ffi.Size)>(isLeaf: true, symbol: 'icu4x_BidiParagraph_reordered_level_at_mv1')
+// ignore: non_constant_identifier_names
+external int _icu4x_BidiParagraph_reordered_level_at_mv1(ffi.Pointer<ffi.Opaque> self, int pos);
 
 @_DiplomatFfiUse('icu4x_BidiParagraph_size_mv1')
 @ffi.Native<ffi.Size Function(ffi.Pointer<ffi.Opaque>)>(isLeaf: true, symbol: 'icu4x_BidiParagraph_size_mv1')

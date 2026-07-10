@@ -78,6 +78,10 @@ export { Collator } from "./Collator.mjs"
 
 export { CodePointSetBuilder } from "./CodePointSetBuilder.mjs"
 
+export { CurrencyFormatter } from "./CurrencyFormatter.mjs"
+
+export { LongCurrencyFormatter } from "./LongCurrencyFormatter.mjs"
+
 export { Date } from "./Date.mjs"
 
 export { IsoDate } from "./IsoDate.mjs"
@@ -116,6 +120,8 @@ export { TimeZoneAndCanonicalIterator } from "./TimeZoneAndCanonicalIterator.mjs
 
 export { TimeZoneIterator } from "./TimeZoneIterator.mjs"
 
+export { IdnaProcessor } from "./IdnaProcessor.mjs"
+
 export { ListFormatter } from "./ListFormatter.mjs"
 
 export { LocaleCanonicalizer } from "./LocaleCanonicalizer.mjs"
@@ -138,6 +144,8 @@ export { CanonicalComposition } from "./CanonicalComposition.mjs"
 
 export { CanonicalDecomposition } from "./CanonicalDecomposition.mjs"
 
+export { PercentFormatter } from "./PercentFormatter.mjs"
+
 export { PluralOperands } from "./PluralOperands.mjs"
 
 export { PluralRules } from "./PluralRules.mjs"
@@ -159,6 +167,8 @@ export { CodePointSetData } from "./CodePointSetData.mjs"
 export { EmojiSetData } from "./EmojiSetData.mjs"
 
 export { DataProvider } from "./DataProvider.mjs"
+
+export { RelativeTimeFormatterFfi } from "./RelativeTimeFormatterFfi.mjs"
 
 export { ScriptExtensionsSet } from "./ScriptExtensionsSet.mjs"
 
@@ -208,6 +218,8 @@ export { TimeZoneInfo } from "./TimeZoneInfo.mjs"
 
 export { TimeZoneFormatter } from "./TimeZoneFormatter.mjs"
 
+export { UnitsFormatter } from "./UnitsFormatter.mjs"
+
 export { UtcOffset } from "./UtcOffset.mjs"
 
 export { VariantOffsetsCalculator } from "./VariantOffsetsCalculator.mjs"
@@ -247,6 +259,8 @@ export { CollatorMaxVariable } from "./CollatorMaxVariable.mjs"
 export { CollatorNumericOrdering } from "./CollatorNumericOrdering.mjs"
 
 export { CollatorStrength } from "./CollatorStrength.mjs"
+
+export { CurrencyWidth } from "./CurrencyWidth.mjs"
 
 export { DateDurationUnit } from "./DateDurationUnit.mjs"
 
@@ -302,11 +316,15 @@ export { DecimalSignDisplay } from "./DecimalSignDisplay.mjs"
 
 export { DecimalSignedRoundingMode } from "./DecimalSignedRoundingMode.mjs"
 
+export { IdnaError } from "./IdnaError.mjs"
+
 export { ListLength } from "./ListLength.mjs"
 
 export { TransformResult } from "./TransformResult.mjs"
 
 export { LocaleDirection } from "./LocaleDirection.mjs"
+
+export { PercentDisplay } from "./PercentDisplay.mjs"
 
 export { PluralCategory } from "./PluralCategory.mjs"
 
@@ -344,6 +362,8 @@ export { VerticalOrientation } from "./VerticalOrientation.mjs"
 
 export { WordBreak } from "./WordBreak.mjs"
 
+export { RelativeTimeNumeric } from "./RelativeTimeNumeric.mjs"
+
 export { LineBreakStrictness } from "./LineBreakStrictness.mjs"
 
 export { LineBreakWordOption } from "./LineBreakWordOption.mjs"
@@ -351,6 +371,8 @@ export { LineBreakWordOption } from "./LineBreakWordOption.mjs"
 export { SegmenterWordType } from "./SegmenterWordType.mjs"
 
 export { TimeZoneVariant } from "./TimeZoneVariant.mjs"
+
+export { UnitsWidth } from "./UnitsWidth.mjs"
 
 import wasm from "./diplomat-wasm.mjs";
 import {FUNCTION_PARAM_ALLOC, internalConstructor} from "./diplomat-runtime.mjs";

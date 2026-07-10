@@ -80,6 +80,51 @@ export class BidiParagraph {
     }
 
     /**
+     * The resolved paragraph embedding level (UAX #9 BD4).
+     *
+     * Returns 0 for an LTR-base paragraph, 1 for RTL-base. This is
+     * the value matched against UCD BidiCharacterTest.txt column 2.
+     *
+     * See the [Rust documentation for `level`](https://docs.rs/unicode_bidi/0.3.11/unicode_bidi/struct.ParagraphInfo.html#structfield.level) for more information.
+     */
+    get level() {
+
+        const result = wasm.icu4x_BidiParagraph_level_mv1(this.ffiValue);
+
+        try {
+            return result;
+        }
+
+        finally {
+            diplomatRuntime.FUNCTION_PARAM_ALLOC.clean();
+        }
+    }
+
+    /**
+     * Per-character reordered level at byte position `pos`,
+     * computed across the full paragraph (UAX #9 rules through L2
+     * inclusive). Differs from `level_at` — that returns the
+     * level computed during BD2-X10 (before L2). This is the
+     * quantity matched against UCD BidiCharacterTest.txt column 3.
+     *
+     * Returns 0 on out-of-range positions (matching `level_at`).
+     *
+     * See the [Rust documentation for `reordered_levels_per_char`](https://docs.rs/unicode_bidi/0.3.11/unicode_bidi/struct.BidiInfo.html#method.reordered_levels_per_char) for more information.
+     */
+    reorderedLevelAt(pos) {
+
+        const result = wasm.icu4x_BidiParagraph_reordered_level_at_mv1(this.ffiValue, pos);
+
+        try {
+            return result;
+        }
+
+        finally {
+            diplomatRuntime.FUNCTION_PARAM_ALLOC.clean();
+        }
+    }
+
+    /**
      * The number of bytes in this paragraph
      *
      * See the [Rust documentation for `len`](https://docs.rs/unicode_bidi/0.3.11/unicode_bidi/struct.ParagraphInfo.html#method.len) for more information.

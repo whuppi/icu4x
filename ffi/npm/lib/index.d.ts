@@ -80,6 +80,10 @@ export { Collator } from "./Collator"
 
 export { CodePointSetBuilder } from "./CodePointSetBuilder"
 
+export { CurrencyFormatter } from "./CurrencyFormatter"
+
+export { LongCurrencyFormatter } from "./LongCurrencyFormatter"
+
 export { Date } from "./Date"
 
 export { IsoDate } from "./IsoDate"
@@ -118,6 +122,8 @@ export { TimeZoneAndCanonicalIterator } from "./TimeZoneAndCanonicalIterator"
 
 export { TimeZoneIterator } from "./TimeZoneIterator"
 
+export { IdnaProcessor } from "./IdnaProcessor"
+
 export { ListFormatter } from "./ListFormatter"
 
 export { LocaleCanonicalizer } from "./LocaleCanonicalizer"
@@ -140,6 +146,8 @@ export { CanonicalComposition } from "./CanonicalComposition"
 
 export { CanonicalDecomposition } from "./CanonicalDecomposition"
 
+export { PercentFormatter } from "./PercentFormatter"
+
 export { PluralOperands } from "./PluralOperands"
 
 export { PluralRules } from "./PluralRules"
@@ -161,6 +169,8 @@ export { CodePointSetData } from "./CodePointSetData"
 export { EmojiSetData } from "./EmojiSetData"
 
 export { DataProvider } from "./DataProvider"
+
+export { RelativeTimeFormatterFfi } from "./RelativeTimeFormatterFfi"
 
 export { ScriptExtensionsSet } from "./ScriptExtensionsSet"
 
@@ -210,6 +220,8 @@ export { TimeZoneInfo } from "./TimeZoneInfo"
 
 export { TimeZoneFormatter } from "./TimeZoneFormatter"
 
+export { UnitsFormatter } from "./UnitsFormatter"
+
 export { UtcOffset } from "./UtcOffset"
 
 export { VariantOffsetsCalculator } from "./VariantOffsetsCalculator"
@@ -249,6 +261,8 @@ export { CollatorMaxVariable } from "./CollatorMaxVariable"
 export { CollatorNumericOrdering } from "./CollatorNumericOrdering"
 
 export { CollatorStrength } from "./CollatorStrength"
+
+export { CurrencyWidth } from "./CurrencyWidth"
 
 export { DateDurationUnit } from "./DateDurationUnit"
 
@@ -304,11 +318,15 @@ export { DecimalSignDisplay } from "./DecimalSignDisplay"
 
 export { DecimalSignedRoundingMode } from "./DecimalSignedRoundingMode"
 
+export { IdnaError } from "./IdnaError"
+
 export { ListLength } from "./ListLength"
 
 export { TransformResult } from "./TransformResult"
 
 export { LocaleDirection } from "./LocaleDirection"
+
+export { PercentDisplay } from "./PercentDisplay"
 
 export { PluralCategory } from "./PluralCategory"
 
@@ -346,6 +364,8 @@ export { VerticalOrientation } from "./VerticalOrientation"
 
 export { WordBreak } from "./WordBreak"
 
+export { RelativeTimeNumeric } from "./RelativeTimeNumeric"
+
 export { LineBreakStrictness } from "./LineBreakStrictness"
 
 export { LineBreakWordOption } from "./LineBreakWordOption"
@@ -353,3 +373,5 @@ export { LineBreakWordOption } from "./LineBreakWordOption"
 export { SegmenterWordType } from "./SegmenterWordType"
 
 export { TimeZoneVariant } from "./TimeZoneVariant"
+
+export { UnitsWidth } from "./UnitsWidth"
