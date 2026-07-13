@@ -197,5 +197,21 @@ pub mod ffi {
         pub fn format(&self, value: &Decimal, write: &mut diplomat_runtime::DiplomatWrite) {
             let _infallible = self.0.format(&value.0).write_to(write);
         }
+
+        // ── icu_kit patch ── formatToParts: typed part output (ECMA-402 shape).
+        /// Format `value` into typed parts (integer / group / decimal /
+        /// fraction / sign), mirroring ECMA-402 `formatToParts`.
+        pub fn format_to_parts(
+            &self,
+            value: &Decimal,
+        ) -> Box<crate::unstable::formatted_parts::ffi::FormattedNumberParts> {
+            Box::new(crate::unstable::formatted_parts::ffi::FormattedNumberParts(
+                crate::unstable::formatted_parts::collect_parts(
+                    &self.0.format(&value.0),
+                    crate::unstable::formatted_parts::GapKind::Decimal,
+                ),
+            ))
+        }
+        // ── end icu_kit patch ──
     }
 }

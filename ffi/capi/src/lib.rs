@@ -114,6 +114,10 @@ pub mod unstable {
     pub mod relative_time_formatter;
     #[cfg(feature = "experimental")]
     pub mod units_formatter;
+    // formatToParts (ECMA-402 typed part output) — used by decimal AND the
+    // experimental formatters, so gated on either being present.
+    #[cfg(any(feature = "decimal", feature = "experimental"))]
+    pub mod formatted_parts;
     // ── end icu_kit patch ──
     #[cfg(feature = "decimal")]
     pub mod decimal;

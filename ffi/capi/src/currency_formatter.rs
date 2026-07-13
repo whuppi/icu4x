@@ -135,6 +135,26 @@ pub mod ffi {
             };
             let _ = self.0.format_fixed_decimal(&value.0, &code).write_to(write);
         }
+
+        /// Format `value` with `currency_code` into typed parts (ECMA-402
+        /// `formatToParts` shape): the symbol as a `currency` part, the number
+        /// as integer / group / decimal / fraction. Returns an EMPTY part list
+        /// for an invalid currency code (same as `format`'s empty output).
+        pub fn format_to_parts(
+            &self,
+            value: &Decimal,
+            currency_code: &DiplomatStr,
+        ) -> Box<crate::unstable::formatted_parts::ffi::FormattedNumberParts> {
+            use crate::unstable::formatted_parts::ffi::FormattedNumberParts;
+            let Some(code) = parse_currency_code(currency_code) else {
+                return Box::new(FormattedNumberParts(alloc::vec::Vec::new()));
+            };
+            let parts = crate::unstable::formatted_parts::collect_parts(
+                &self.0.format_fixed_decimal(&value.0, &code),
+                crate::unstable::formatted_parts::GapKind::Currency,
+            );
+            Box::new(FormattedNumberParts(parts))
+        }
     }
 
     impl LongCurrencyFormatter {
@@ -197,6 +217,21 @@ pub mod ffi {
         )]
         pub fn format(&self, value: &Decimal, write: &mut DiplomatWrite) {
             let _ = self.0.format_fixed_decimal(&value.0).write_to(write);
+        }
+
+        /// Format `value` into typed parts (ECMA-402 `formatToParts` shape):
+        /// the long currency name as a single `currency` part, the number as
+        /// integer / group / decimal / fraction.
+        pub fn format_to_parts(
+            &self,
+            value: &Decimal,
+        ) -> Box<crate::unstable::formatted_parts::ffi::FormattedNumberParts> {
+            Box::new(crate::unstable::formatted_parts::ffi::FormattedNumberParts(
+                crate::unstable::formatted_parts::collect_parts(
+                    &self.0.format_fixed_decimal(&value.0),
+                    crate::unstable::formatted_parts::GapKind::Currency,
+                ),
+            ))
         }
     }
 
