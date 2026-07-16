@@ -11,11 +11,19 @@
 pub struct PercentFormatterOptions {
     /// The display of the percent format.
     pub display: Display,
+
+    /// Grouping strategy forwarded to the inner `DecimalFormatter`
+    /// (`None` = the formatter's default, i.e. locale-aware `Auto`).
+    /// icu_kit fork addition for ECMA-402 `useGrouping`.
+    pub grouping_strategy: Option<icu_decimal::options::GroupingStrategy>,
 }
 
 impl From<Display> for PercentFormatterOptions {
     fn from(display: Display) -> Self {
-        Self { display }
+        Self {
+            display,
+            grouping_strategy: None,
+        }
     }
 }
 

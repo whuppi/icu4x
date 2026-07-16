@@ -3,7 +3,6 @@
 // (online at: https://github.com/unicode-org/icu4x/blob/main/LICENSE ).
 
 use fixed_decimal::Decimal;
-use icu_decimal::options::DecimalFormatterOptions;
 use icu_decimal::{DecimalFormatter, DecimalFormatterPreferences};
 use icu_locale_core::preferences::{define_preferences, prefs_convert};
 
@@ -68,8 +67,13 @@ impl PercentFormatter<DecimalFormatter> {
         prefs: PercentFormatterPreferences,
         options: PercentFormatterOptions,
     ) -> Result<Self, DataError> {
-        let decimal_formatter =
-            DecimalFormatter::try_new((&prefs).into(), DecimalFormatterOptions::default())?;
+        let decimal_formatter = DecimalFormatter::try_new(
+            (&prefs).into(),
+            options
+                .grouping_strategy
+                .map(Into::into)
+                .unwrap_or_default(),
+        )?;
 
         PercentFormatter::try_new_with_decimal_formatter(prefs, decimal_formatter, options)
     }
@@ -89,7 +93,10 @@ impl PercentFormatter<DecimalFormatter> {
         let decimal_formatter = DecimalFormatter::try_new_unstable(
             provider,
             (&prefs).into(),
-            DecimalFormatterOptions::default(),
+            options
+                .grouping_strategy
+                .map(Into::into)
+                .unwrap_or_default(),
         )?;
 
         PercentFormatter::try_new_with_decimal_formatter_unstable(

@@ -11,11 +11,19 @@
 pub struct UnitsFormatterOptions {
     /// The width of the units format.
     pub width: Width,
+
+    /// Grouping strategy forwarded to the inner `DecimalFormatter`
+    /// (`None` = the formatter's default, i.e. locale-aware `Auto`).
+    /// icu_kit fork addition for ECMA-402 `useGrouping`.
+    pub grouping_strategy: Option<icu_decimal::options::GroupingStrategy>,
 }
 
 impl From<Width> for UnitsFormatterOptions {
     fn from(width: Width) -> Self {
-        Self { width }
+        Self {
+            width,
+            grouping_strategy: None,
+        }
     }
 }
 

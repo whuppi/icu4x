@@ -5,9 +5,7 @@
 use core::fmt::Display;
 
 use fixed_decimal::Decimal;
-use icu_decimal::{
-    options::DecimalFormatterOptions, DecimalFormatter, DecimalFormatterPreferences,
-};
+use icu_decimal::{DecimalFormatter, DecimalFormatterPreferences};
 use icu_locale_core::preferences::{define_preferences, prefs_convert};
 use icu_plurals::PluralRulesPreferences;
 use icu_provider::prelude::*;
@@ -78,8 +76,13 @@ impl CurrencyFormatter {
         options: CurrencyFormatterOptions,
     ) -> Result<Self, DataError> {
         let locale = CurrencyEssentialsV1::make_locale(prefs.locale_preferences);
-        let decimal_formatter =
-            DecimalFormatter::try_new((&prefs).into(), DecimalFormatterOptions::default())?;
+        let decimal_formatter = DecimalFormatter::try_new(
+            (&prefs).into(),
+            options
+                .grouping_strategy
+                .map(Into::into)
+                .unwrap_or_default(),
+        )?;
         let essential = crate::provider::Baked
             .load(DataRequest {
                 id: DataIdentifierBorrowed::for_locale(&locale),
@@ -110,7 +113,10 @@ impl CurrencyFormatter {
         let decimal_formatter = DecimalFormatter::try_new_unstable(
             provider,
             (&prefs).into(),
-            DecimalFormatterOptions::default(),
+            options
+                .grouping_strategy
+                .map(Into::into)
+                .unwrap_or_default(),
         )?;
         let essential = provider
             .load(DataRequest {

@@ -5,7 +5,7 @@
 use core::fmt::Display;
 
 use fixed_decimal::Decimal;
-use icu_decimal::{options::DecimalFormatterOptions, DecimalFormatter};
+use icu_decimal::DecimalFormatter;
 use icu_plurals::PluralRules;
 use icu_provider::prelude::*;
 use writeable::Writeable;
@@ -42,7 +42,7 @@ pub struct LongCurrencyFormatter {
 
 impl LongCurrencyFormatter {
     icu_provider::gen_buffer_data_constructors!(
-        (prefs: CurrencyFormatterPreferences, currency_code: &CurrencyCode) -> error: DataError,
+        (prefs: CurrencyFormatterPreferences, currency_code: &CurrencyCode, grouping_strategy: Option<icu_decimal::options::GroupingStrategy>) -> error: DataError,
         functions: [
             try_new: skip,
             try_new_with_buffer_provider,
@@ -60,10 +60,13 @@ impl LongCurrencyFormatter {
     pub fn try_new(
         prefs: CurrencyFormatterPreferences,
         currency_code: &CurrencyCode,
+        grouping_strategy: Option<icu_decimal::options::GroupingStrategy>,
     ) -> Result<Self, DataError> {
         let locale = CurrencyPatternsDataV1::make_locale(prefs.locale_preferences);
-        let decimal_formatter =
-            DecimalFormatter::try_new((&prefs).into(), DecimalFormatterOptions::default())?;
+        let decimal_formatter = DecimalFormatter::try_new(
+            (&prefs).into(),
+            grouping_strategy.map(Into::into).unwrap_or_default(),
+        )?;
 
         let marker_attributes = DataMarkerAttributes::try_from_str(currency_code.0.as_str())
             .map_err(|_| {
@@ -99,6 +102,7 @@ impl LongCurrencyFormatter {
         provider: &D,
         prefs: CurrencyFormatterPreferences,
         currency_code: &CurrencyCode,
+        grouping_strategy: Option<icu_decimal::options::GroupingStrategy>,
     ) -> Result<Self, DataError>
     where
         D: ?Sized
@@ -112,7 +116,7 @@ impl LongCurrencyFormatter {
         let decimal_formatter = DecimalFormatter::try_new_unstable(
             provider,
             (&prefs).into(),
-            DecimalFormatterOptions::default(),
+            grouping_strategy.map(Into::into).unwrap_or_default(),
         )?;
 
         let marker_attributes = DataMarkerAttributes::try_from_str(currency_code.0.as_str())
@@ -155,7 +159,7 @@ impl LongCurrencyFormatter {
     ///
     /// let currency_preferences = locale!("en-US").into();
     /// let currency_code = CurrencyCode(tinystr!(3, "USD"));
-    /// let fmt = LongCurrencyFormatter::try_new(currency_preferences, &currency_code).unwrap();
+    /// let fmt = LongCurrencyFormatter::try_new(currency_preferences, &currency_code, None).unwrap();
     /// let value = "12345.67".parse().unwrap();
     /// assert_writeable_eq!(fmt.format_fixed_decimal(&value), "12,345.67 US dollars");
     /// ```

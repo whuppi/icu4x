@@ -159,6 +159,8 @@ impl<'a> CurrencyEssentials<'a> {
         let placeholder_index = match width {
             Width::Short => config.short_placeholder_value,
             Width::Narrow => config.narrow_placeholder_value,
+            // Code display: force the ISO-code fallback (no symbol placeholder).
+            Width::Code => None,
         };
 
         let currency = match placeholder_index {
@@ -170,6 +172,9 @@ impl<'a> CurrencyEssentials<'a> {
         let pattern_selection = match width {
             Width::Short => config.short_pattern_selection,
             Width::Narrow => config.narrow_pattern_selection,
+            // Code is alphabetic → the alpha-next-to-number pattern (adds the
+            // space CLDR puts between an alphabetic display and the number).
+            Width::Code => PatternSelection::StandardAlphaNextToNumber,
         };
 
         let pattern = match pattern_selection {

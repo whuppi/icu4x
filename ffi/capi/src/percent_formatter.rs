@@ -13,6 +13,8 @@ pub mod ffi {
     use alloc::boxed::Box;
 
     #[cfg(any(feature = "compiled_data", feature = "buffer_provider"))]
+    use crate::unstable::decimal::ffi::DecimalGroupingStrategy;
+    #[cfg(any(feature = "compiled_data", feature = "buffer_provider"))]
     use crate::unstable::locale_core::ffi::Locale;
     #[cfg(feature = "buffer_provider")]
     use crate::unstable::provider::ffi::DataProvider;
@@ -75,10 +77,12 @@ pub mod ffi {
         pub fn create_with_display(
             locale: &Locale,
             display: Option<PercentDisplay>,
+            grouping_strategy: Option<DecimalGroupingStrategy>,
         ) -> Result<Box<PercentFormatter>, DataError> {
             let prefs = PercentFormatterPreferences::from(&locale.0);
             let mut options = PercentFormatterOptions::default();
             options.display = display.map(Into::into).unwrap_or(Display::Standard);
+            options.grouping_strategy = grouping_strategy.map(Into::into);
             Ok(Box::new(PercentFormatter(
                 icu_experimental::dimension::percent::formatter::PercentFormatter::try_new(
                     prefs, options,
@@ -94,10 +98,12 @@ pub mod ffi {
             provider: &DataProvider,
             locale: &Locale,
             display: Option<PercentDisplay>,
+            grouping_strategy: Option<DecimalGroupingStrategy>,
         ) -> Result<Box<PercentFormatter>, DataError> {
             let prefs = PercentFormatterPreferences::from(&locale.0);
             let mut options = PercentFormatterOptions::default();
             options.display = display.map(Into::into).unwrap_or(Display::Standard);
+            options.grouping_strategy = grouping_strategy.map(Into::into);
             Ok(Box::new(PercentFormatter(
                 icu_experimental::dimension::percent::formatter::PercentFormatter::try_new_with_buffer_provider(
                     provider.get()?,

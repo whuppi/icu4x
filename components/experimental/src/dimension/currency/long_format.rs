@@ -15,7 +15,7 @@ mod tests {
     pub fn test_en_us() {
         let currency_preferences = locale!("en-US").into();
         let currency_code = CurrencyCode(tinystr!(3, "USD"));
-        let fmt = LongCurrencyFormatter::try_new(currency_preferences, &currency_code).unwrap();
+        let fmt = LongCurrencyFormatter::try_new(currency_preferences, &currency_code, None).unwrap();
 
         // Positive case
         let positive_value = "12345.67".parse().unwrap();
@@ -32,7 +32,7 @@ mod tests {
     pub fn test_fr_fr() {
         let currency_preferences = locale!("fr-FR").into();
         let currency_code = CurrencyCode(tinystr!(3, "EUR"));
-        let fmt = LongCurrencyFormatter::try_new(currency_preferences, &currency_code).unwrap();
+        let fmt = LongCurrencyFormatter::try_new(currency_preferences, &currency_code, None).unwrap();
 
         // Positive case
         let positive_value = "12345.67".parse().unwrap();
@@ -49,7 +49,7 @@ mod tests {
     pub fn test_ar_eg() {
         let currency_preferences = locale!("ar-EG").into();
         let currency_code = CurrencyCode(tinystr!(3, "EGP"));
-        let fmt = LongCurrencyFormatter::try_new(currency_preferences, &currency_code).unwrap();
+        let fmt = LongCurrencyFormatter::try_new(currency_preferences, &currency_code, None).unwrap();
 
         // Positive case
         let positive_value = "12345.67".parse().unwrap();

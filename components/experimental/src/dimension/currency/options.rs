@@ -15,11 +15,20 @@ use serde::{Deserialize, Serialize};
 pub struct CurrencyFormatterOptions {
     /// The width of the currency format.
     pub width: Width,
+
+    /// Grouping strategy forwarded to the inner `DecimalFormatter`
+    /// (`None` = the formatter's default, i.e. locale-aware `Auto`).
+    /// icu_kit fork addition for ECMA-402 `useGrouping`.
+    #[cfg_attr(feature = "serde", serde(skip))]
+    pub grouping_strategy: Option<icu_decimal::options::GroupingStrategy>,
 }
 
 impl From<Width> for CurrencyFormatterOptions {
     fn from(width: Width) -> Self {
-        Self { width }
+        Self {
+            width,
+            grouping_strategy: None,
+        }
     }
 }
 
@@ -42,4 +51,13 @@ pub enum Width {
     /// For example, 1 USD formats as "$1.00" in most locales.
     #[cfg_attr(feature = "serde", serde(rename = "narrow"))]
     Narrow,
+
+    /// Format the currency with its 3-letter ISO 4217 code (CLDR `¤¤`).
+    ///
+    /// For example, 1 USD formats as "USD 1.00" in en-US. Uses the ISO code as
+    /// the placeholder with the alpha-next-to-number pattern — the spacing
+    /// CLDR applies for alphabetic currency displays. (icu_kit fork addition
+    /// for ECMA-402 `currencyDisplay: "code"`.)
+    #[cfg_attr(feature = "serde", serde(rename = "code"))]
+    Code,
 }

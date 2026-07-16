@@ -14,6 +14,8 @@ pub mod ffi {
 
     #[cfg(any(feature = "compiled_data", feature = "buffer_provider"))]
     use crate::unstable::locale_core::ffi::Locale;
+    #[cfg(any(feature = "compiled_data", feature = "buffer_provider"))]
+    use crate::unstable::decimal::ffi::DecimalGroupingStrategy;
     #[cfg(feature = "buffer_provider")]
     use crate::unstable::provider::ffi::DataProvider;
     use crate::unstable::{errors::ffi::DataError, fixed_decimal::ffi::Decimal};
@@ -78,6 +80,7 @@ pub mod ffi {
             locale: &Locale,
             unit_identifier: &DiplomatStr,
             width: Option<UnitsWidth>,
+            grouping_strategy: Option<DecimalGroupingStrategy>,
         ) -> Result<Box<UnitsFormatter>, DataError> {
             // The Rust API takes &str; reject non-UTF8 unit identifiers.
             let unit = match core::str::from_utf8(unit_identifier) {
@@ -87,6 +90,7 @@ pub mod ffi {
             let prefs = UnitsFormatterPreferences::from(&locale.0);
             let mut options = UnitsFormatterOptions::default();
             options.width = width.map(Into::into).unwrap_or(Width::Short);
+            options.grouping_strategy = grouping_strategy.map(Into::into);
             Ok(Box::new(UnitsFormatter(
                 icu_experimental::dimension::units::formatter::UnitsFormatter::try_new(
                     prefs, unit, options,
@@ -103,6 +107,7 @@ pub mod ffi {
             locale: &Locale,
             unit_identifier: &DiplomatStr,
             width: Option<UnitsWidth>,
+            grouping_strategy: Option<DecimalGroupingStrategy>,
         ) -> Result<Box<UnitsFormatter>, DataError> {
             let unit = match core::str::from_utf8(unit_identifier) {
                 Ok(s) => s,
@@ -111,6 +116,7 @@ pub mod ffi {
             let prefs = UnitsFormatterPreferences::from(&locale.0);
             let mut options = UnitsFormatterOptions::default();
             options.width = width.map(Into::into).unwrap_or(Width::Short);
+            options.grouping_strategy = grouping_strategy.map(Into::into);
             Ok(Box::new(UnitsFormatter(
                 icu_experimental::dimension::units::formatter::UnitsFormatter::try_new_with_buffer_provider(
                     provider.get()?,

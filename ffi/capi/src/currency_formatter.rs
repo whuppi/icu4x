@@ -13,6 +13,8 @@ pub mod ffi {
     use alloc::boxed::Box;
 
     #[cfg(any(feature = "compiled_data", feature = "buffer_provider"))]
+    use crate::unstable::decimal::ffi::DecimalGroupingStrategy;
+    #[cfg(any(feature = "compiled_data", feature = "buffer_provider"))]
     use crate::unstable::locale_core::ffi::Locale;
     #[cfg(feature = "buffer_provider")]
     use crate::unstable::provider::ffi::DataProvider;
@@ -65,6 +67,9 @@ pub mod ffi {
         #[diplomat::attr(auto, default)]
         Short,
         Narrow,
+        /// ISO 4217 code display (e.g. "USD 1.00"). icu_kit fork addition for
+        /// ECMA-402 `currencyDisplay: "code"`.
+        Code,
     }
 
     impl CurrencyFormatter {
@@ -84,10 +89,12 @@ pub mod ffi {
         pub fn create_with_width(
             locale: &Locale,
             width: Option<CurrencyWidth>,
+            grouping_strategy: Option<DecimalGroupingStrategy>,
         ) -> Result<Box<CurrencyFormatter>, DataError> {
             let prefs = CurrencyFormatterPreferences::from(&locale.0);
             let mut options = CurrencyFormatterOptions::default();
             options.width = width.map(Into::into).unwrap_or(Width::Short);
+            options.grouping_strategy = grouping_strategy.map(Into::into);
             Ok(Box::new(CurrencyFormatter(
                 icu_experimental::dimension::currency::formatter::CurrencyFormatter::try_new(
                     prefs, options,
@@ -103,10 +110,12 @@ pub mod ffi {
             provider: &DataProvider,
             locale: &Locale,
             width: Option<CurrencyWidth>,
+            grouping_strategy: Option<DecimalGroupingStrategy>,
         ) -> Result<Box<CurrencyFormatter>, DataError> {
             let prefs = CurrencyFormatterPreferences::from(&locale.0);
             let mut options = CurrencyFormatterOptions::default();
             options.width = width.map(Into::into).unwrap_or(Width::Short);
+            options.grouping_strategy = grouping_strategy.map(Into::into);
             Ok(Box::new(CurrencyFormatter(
                 icu_experimental::dimension::currency::formatter::CurrencyFormatter::try_new_with_buffer_provider(
                     provider.get()?,
@@ -175,6 +184,7 @@ pub mod ffi {
         pub fn create_for_currency(
             locale: &Locale,
             currency_code: &DiplomatStr,
+            grouping_strategy: Option<DecimalGroupingStrategy>,
         ) -> Result<Box<LongCurrencyFormatter>, DataError> {
             let Some(code) = parse_currency_code(currency_code) else {
                 return Err(DataError::InvalidRequest);
@@ -182,7 +192,7 @@ pub mod ffi {
             let prefs = CurrencyFormatterPreferences::from(&locale.0);
             Ok(Box::new(LongCurrencyFormatter(
                 icu_experimental::dimension::currency::long_formatter::LongCurrencyFormatter::try_new(
-                    prefs, &code,
+                    prefs, &code, grouping_strategy.map(Into::into),
                 )?,
             )))
         }
@@ -195,6 +205,7 @@ pub mod ffi {
             provider: &DataProvider,
             locale: &Locale,
             currency_code: &DiplomatStr,
+            grouping_strategy: Option<DecimalGroupingStrategy>,
         ) -> Result<Box<LongCurrencyFormatter>, DataError> {
             let Some(code) = parse_currency_code(currency_code) else {
                 return Err(DataError::InvalidRequest);
@@ -205,6 +216,7 @@ pub mod ffi {
                     provider.get()?,
                     prefs,
                     &code,
+                    grouping_strategy.map(Into::into),
                 )?,
             )))
         }

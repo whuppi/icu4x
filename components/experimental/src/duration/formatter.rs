@@ -116,7 +116,7 @@ impl DurationUnitFormatter {
     ) -> Result<Self, DataError> {
         let get_unit_formatter = |unit: Unit, style| {
             let w = DurationUnitFormatter::field_style_to_unit_width(style, options.base);
-            let options = UnitsFormatterOptions { width: w };
+            let options = UnitsFormatterOptions { width: w, grouping_strategy: None };
 
             UnitsFormatter::try_new((&prefs).into(), unit.as_unit_formatter_name(), options)
         };
@@ -148,7 +148,7 @@ impl DurationUnitFormatter {
     ) -> Result<Self, DataError> {
         let get_unit_formatter = |unit: Unit, style| {
             let w = DurationUnitFormatter::field_style_to_unit_width(style, options.base);
-            let options = UnitsFormatterOptions { width: w };
+            let options = UnitsFormatterOptions { width: w, grouping_strategy: None };
 
             UnitsFormatter::try_new_unstable(
                 provider,
