@@ -83,7 +83,7 @@ collator = ["dep:icu_collator"]
 datetime = ["calendar", "dep:icu_datetime"]
 decimal = ["dep:icu_decimal", "dep:fixed_decimal", "dep:zerovec"]
 # ── icu_kit patch ── extra deps for the icu_kit facades (tinystr: currency codes; idna: the IdnaProcessor facade)
-experimental = ["dep:icu_experimental", "dep:tinystr", "dep:idna"]
+experimental = ["dep:icu_experimental", "dep:tinystr", "dep:idna", "icu_decimal?/unstable"]
 # ── end icu_kit patch ──
 list = ["dep:icu_list", "dep:potential_utf"]
 locale = ["dep:icu_locale"]

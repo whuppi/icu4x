@@ -72,6 +72,7 @@ pub(crate) enum GapKind {
     Currency,
     Percent,
     Unit,
+    Compact,
 }
 
 impl GapKind {
@@ -82,6 +83,7 @@ impl GapKind {
             GapKind::Currency => "currency",
             GapKind::Percent => "percentSign",
             GapKind::Unit => "unit",
+            GapKind::Compact => "compact",
         }
     }
 }
