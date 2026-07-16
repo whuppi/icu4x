@@ -1,6 +1,8 @@
 // This file is part of ICU4X. For terms of use, please see the file
 // called LICENSE at the top level of the ICU4X source tree
 // (online at: https://github.com/unicode-org/icu4x/blob/main/LICENSE ).
+//
+// ── icu_kit patch ── UnitsFormatterOptions literals updated for the grouping_strategy field.
 
 use crate::dimension::provider::units::display_names::UnitsDisplayNamesV1;
 use crate::dimension::units::formatter::{UnitsFormatter, UnitsFormatterPreferences};

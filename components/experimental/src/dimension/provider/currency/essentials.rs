@@ -1,6 +1,8 @@
 // This file is part of ICU4X. For terms of use, please see the file
 // called LICENSE at the top level of the ICU4X source tree
 // (online at: https://github.com/unicode-org/icu4x/blob/main/LICENSE ).
+//
+// ── icu_kit patch ── Width::Code maps to the standard_alpha_next_to_number pattern with an ISO-code placeholder (ECMA-402 currencyDisplay: code).
 
 //! Data provider struct definitions for this ICU4X component.
 //!

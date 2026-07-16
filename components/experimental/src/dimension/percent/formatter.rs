@@ -1,6 +1,8 @@
 // This file is part of ICU4X. For terms of use, please see the file
 // called LICENSE at the top level of the ICU4X source tree
 // (online at: https://github.com/unicode-org/icu4x/blob/main/LICENSE ).
+//
+// ── icu_kit patch ── options.grouping_strategy threaded into the inner DecimalFormatter (ECMA-402 useGrouping).
 
 use fixed_decimal::Decimal;
 use icu_decimal::{DecimalFormatter, DecimalFormatterPreferences};
